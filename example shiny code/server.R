@@ -200,6 +200,7 @@ server <- function(input, output, session) {
       )
   })
 
+  #uses the function defined in msoa_map.R to create a leaflet map
   output$msoa_map <- renderLeaflet({
     make_msoa_map(
       con_outline = con_outline(), #the reactive object containing the constituency boundary
@@ -209,24 +210,27 @@ server <- function(input, output, session) {
     )
   })
 
+  #uses the function defined in table_function.R to create a table in reactable
   output$msoa_table <- renderReactable({
     make_msoa_table(msoa_outline())
   })
 
+  #observe clicks on the msoa table and store the selected row
   selected_row <- reactive({
     getReactableState("msoa_table", "selected")
   })
 
-  #this code
+  #this code handles the click-to-select functionality on the table and its link to the map
   observe({
     row <- selected_row()
 
-    # clear any previous highlight (also runs when selection is cleared)
+    # clear any previous highlight
     leafletProxy("msoa_map") |>
       clearGroup("selectedMSOA")
 
     req(row)
 
+    #adds a layer to the leaflet map to highlight the selected MSOA
     leafletProxy("msoa_map") |>
       addPolygons(
         data = msoa_outline()[row, ],

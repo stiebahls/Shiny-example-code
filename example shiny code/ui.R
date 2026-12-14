@@ -122,7 +122,8 @@ ui <- function(request) {
               style = "margin-bottom:-15px;margin-top:25px",
               tabindex = 0
             ),
-
+          
+          # Dynamic blurb (blurb4 is generated in server.R as output$blurb4)
             textOutput("blurb4") |>
             tagAppendAttributes(
               style = "margin-bottom:-10px",
@@ -131,6 +132,7 @@ ui <- function(request) {
         ),
 
         layout_columns(
+          #msoa map and table in two columns
           col_widths = c(7,5),
           leafletOutput("msoa_map", height = "500"),
           reactableOutput("msoa_table") 

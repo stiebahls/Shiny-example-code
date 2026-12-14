@@ -69,6 +69,10 @@
    padding-right: 15px;
  }
 
+ .nav-pills {
+  gap: 10px;
+}
+
  .nav-pills .nav-link:not(.active) {
    background-color: #F0EEED;
    color: #006548;

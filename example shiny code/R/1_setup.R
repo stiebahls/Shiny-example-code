@@ -13,6 +13,7 @@ library(leaflet)
 library(viridis)
 library(sf)
 library(htmltools)
+library(stats)
 
 # Load datasets used by the app ------------------------------------------
 
